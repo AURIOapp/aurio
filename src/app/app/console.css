@@ -1,0 +1,992 @@
+.console {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(29, 88, 78, 0.18), transparent 42%),
+    radial-gradient(ellipse at 85% 10%, rgba(75, 31, 92, 0.16), transparent 38%),
+    #030706;
+  color: #eaf8f1;
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+.console-shell {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+  padding: 32px 28px 80px;
+}
+
+.console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(125, 255, 176, 0.16);
+}
+
+.console-brand {
+  display: inline-block;
+  color: #f3fbf6;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+}
+
+.console-kicker,
+.console-eyebrow {
+  margin: 6px 0 0;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(125, 255, 176, 0.55);
+}
+
+.console-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.console-mode-badge {
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 213, 138, 0.4);
+  color: #ffd58a;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.console-back {
+  color: rgba(196, 236, 221, 0.55);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.console-back:hover,
+.console-back:focus-visible {
+  color: #7dffb0;
+  outline: none;
+}
+
+.console-hero {
+  padding: 52px 0 40px;
+  max-width: 860px;
+}
+
+.console-hero--detail {
+  max-width: 100%;
+  padding-bottom: 28px;
+}
+
+.console-hero h1 {
+  margin: 14px 0 0;
+  font-size: clamp(38px, 5.4vw, 74px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  color: #f5fff9;
+}
+
+.console-lede {
+  max-width: 720px;
+  margin: 18px 0 0;
+  color: rgba(222, 243, 233, 0.58);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.console-panel {
+  padding: 20px;
+  border: 1px solid rgba(125, 255, 176, 0.15);
+  background: rgba(3, 10, 8, 0.56);
+}
+
+.console-panel + .console-panel {
+  margin-top: 20px;
+}
+
+.console-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(125, 255, 176, 0.12);
+}
+
+.console-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.console-count {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  color: rgba(120, 247, 255, 0.65);
+}
+
+.console-muted {
+  color: rgba(196, 236, 221, 0.4);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.console-empty {
+  padding: 28px 0;
+}
+
+.console-empty p {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.console-agent-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.console-agent-card {
+  display: block;
+  padding: 13px;
+  border: 1px solid rgba(125, 255, 176, 0.12);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.console-agent-card:hover,
+.console-agent-card:focus-visible {
+  border-color: rgba(125, 255, 176, 0.48);
+  background: rgba(10, 30, 23, 0.55);
+  outline: none;
+}
+
+.console-agent-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.console-agent-name {
+  font-size: 14px;
+  color: #f0fff8;
+}
+
+.console-agent-meta {
+  margin: 5px 0 0;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: rgba(196, 236, 221, 0.4);
+}
+
+.console-agent-error {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: #ff8d9a;
+}
+
+.console-agent-open {
+  display: inline-block;
+  margin-top: 9px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: rgba(125, 255, 176, 0.6);
+}
+
+.console-status {
+  display: inline-block;
+  padding: 3px 6px;
+  border: 1px solid rgba(196, 236, 221, 0.2);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.console-status--active,
+.console-status--success {
+  border-color: rgba(125, 255, 176, 0.4);
+  color: #7dffb0;
+}
+
+.console-status--paused {
+  border-color: rgba(255, 213, 138, 0.4);
+  color: #ffd58a;
+}
+
+.console-status--error,
+.console-status--deleted {
+  border-color: rgba(255, 111, 127, 0.45);
+  color: #ff8d9a;
+}
+
+.console-status--running {
+  border-color: rgba(120, 247, 255, 0.4);
+  color: #78f7ff;
+}
+
+.console-template {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid rgba(125, 255, 176, 0.28);
+  background: rgba(11, 32, 24, 0.5);
+}
+
+.console-template strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.console-template p {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: rgba(196, 236, 221, 0.48);
+}
+
+.console-template-mode {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: #7dffb0;
+}
+
+.console-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.console-form label {
+  display: grid;
+  gap: 5px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(196, 236, 221, 0.55);
+}
+
+.console-form input,
+.console-form select,
+.console-form textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid rgba(125, 255, 176, 0.18);
+  background: rgba(2, 8, 6, 0.8);
+  color: #eaf8f1;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  outline: none;
+}
+
+.console-form input:focus,
+.console-form select:focus,
+.console-form textarea:focus {
+  border-color: rgba(125, 255, 176, 0.55);
+}
+
+.console-form textarea {
+  resize: vertical;
+}
+
+.console-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.console-form legend {
+  margin-bottom: 5px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(196, 236, 221, 0.55);
+}
+
+.console-symbols {
+  display: flex;
+  gap: 7px;
+}
+
+.console-symbols button {
+  min-width: 58px;
+  padding: 7px 10px;
+  border: 1px solid rgba(125, 255, 176, 0.2);
+  background: transparent;
+  color: rgba(196, 236, 221, 0.5);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.console-symbols button.is-on {
+  border-color: rgba(125, 255, 176, 0.65);
+  background: rgba(19, 52, 39, 0.6);
+  color: #7dffb0;
+}
+
+.console-thresholds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.console-notice {
+  margin: 0;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  line-height: 1.5;
+  color: rgba(196, 236, 221, 0.35);
+}
+
+.console-primary,
+.console-secondary,
+.console-danger {
+  padding: 10px 14px;
+  border: 1px solid rgba(125, 255, 176, 0.4);
+  background: rgba(18, 52, 39, 0.6);
+  color: #7dffb0;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.console-primary:hover:not(:disabled),
+.console-primary:focus-visible:not(:disabled) {
+  border-color: #7dffb0;
+  background: rgba(28, 79, 58, 0.75);
+  outline: none;
+}
+
+.console-primary:disabled,
+.console-secondary:disabled,
+.console-danger:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.console-secondary {
+  border-color: rgba(255, 213, 138, 0.35);
+  background: transparent;
+  color: #ffd58a;
+}
+
+.console-secondary:hover:not(:disabled) {
+  border-color: #ffd58a;
+}
+
+.console-danger {
+  border-color: rgba(255, 111, 127, 0.4);
+  background: transparent;
+  color: #ff8d9a;
+}
+
+.console-danger:hover:not(:disabled) {
+  border-color: #ff8d9a;
+}
+
+.console-error {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 111, 127, 0.4);
+  color: #ffb3bb;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.console-detail-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.console-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.console-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.console-kv {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 0;
+}
+
+.console-kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(125, 255, 176, 0.07);
+}
+
+.console-kv dt {
+  margin: 0;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(196, 236, 221, 0.38);
+}
+
+.console-kv dd {
+  margin: 0;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  text-align: right;
+  color: rgba(231, 255, 244, 0.78);
+}
+
+.console-indicators {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.console-indicators > div {
+  padding: 9px;
+  border: 1px solid rgba(125, 255, 176, 0.13);
+  background: rgba(2, 8, 6, 0.4);
+}
+
+.console-indicators span {
+  display: block;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 7px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(196, 236, 221, 0.36);
+}
+
+.console-indicators strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #7dffb0;
+}
+
+.console-market {
+  margin-top: 16px;
+}
+
+.console-market h3,
+.console-findings h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(226, 255, 245, 0.6);
+}
+
+.console-market-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(125, 255, 176, 0.07);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  color: rgba(231, 255, 244, 0.72);
+}
+
+.is-positive {
+  color: #7dffb0;
+}
+
+.is-negative {
+  color: #ff8d9a;
+}
+
+.console-findings {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.console-finding {
+  padding: 10px;
+  border-left: 2px solid rgba(120, 247, 255, 0.5);
+  background: rgba(2, 8, 6, 0.35);
+}
+
+.console-finding--watch {
+  border-left-color: #ffd58a;
+}
+
+.console-finding--alert {
+  border-left-color: #ff8d9a;
+}
+
+.console-finding-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.console-finding-head span {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: rgba(120, 247, 255, 0.7);
+}
+
+.console-finding--watch .console-finding-head span {
+  color: #ffd58a;
+}
+
+.console-finding--alert .console-finding-head span {
+  color: #ff8d9a;
+}
+
+.console-finding-head strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.console-finding p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(222, 243, 233, 0.56);
+}
+
+.console-rule,
+.console-evidence {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px !important;
+  color: rgba(196, 236, 221, 0.34) !important;
+}
+
+.console-run-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.console-run {
+  display: grid;
+  grid-template-columns: auto 1fr 0.8fr 0.8fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(125, 255, 176, 0.07);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 8px;
+  color: rgba(196, 236, 221, 0.48);
+}
+
+.console-run-id {
+  color: rgba(120, 247, 255, 0.45);
+}
+
+.console-roadmap {
+  margin-top: 20px;
+}
+
+.console-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  border: 1px solid rgba(125, 255, 176, 0.1);
+  background: rgba(125, 255, 176, 0.08);
+}
+
+.console-roadmap-grid > div {
+  padding: 12px;
+  background: #030a08;
+}
+
+.console-roadmap-grid strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(232, 255, 245, 0.7);
+}
+
+.console-roadmap-grid span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 7px;
+  letter-spacing: 0.04em;
+  color: rgba(196, 236, 221, 0.32);
+}
+
+.console-roadmap-grid > div.is-live strong {
+  color: #7dffb0;
+}
+
+.console-roadmap-grid > div.is-live span {
+  color: rgba(125, 255, 176, 0.55);
+}
+
+@media (max-width: 900px) {
+  .console-shell {
+    padding: 22px 16px 60px;
+  }
+
+  .console-header {
+    flex-direction: column;
+  }
+
+  .console-header-right {
+    align-items: flex-start;
+  }
+
+  .console-grid,
+  .console-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .console-thresholds {
+    grid-template-columns: 1fr;
+  }
+
+  .console-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .console-run {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .console-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .console-run-id {
+    display: none;
+  }
+
+  .console-hero {
+    padding: 34px 0 28px;
+  }
+}
+
+/* ------------------------------------------------ specimen operating layer */
+
+.console {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --console-mint: #7dffb0;
+  --console-cyan: #78f7ff;
+  --console-violet: #b58cff;
+  --console-ink: #eaf8f1;
+  background-color: #030706;
+  background-image:
+    linear-gradient(90deg, rgba(120, 247, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(120, 247, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse at 18% 0%, rgba(29, 100, 85, 0.18), transparent 44%),
+    radial-gradient(ellipse at 88% 8%, rgba(75, 31, 92, 0.16), transparent 38%);
+  background-size:
+    68px 68px,
+    68px 68px,
+    auto,
+    auto;
+  background-attachment: fixed, fixed, scroll, scroll;
+}
+
+.console::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("/assets/grain.png");
+  background-size: 150px 150px;
+}
+
+.console-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.console-runtime-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(125, 255, 176, 0.1);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 7px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(196, 236, 221, 0.36);
+}
+
+.console-runtime-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.console-runtime-strip span:first-child {
+  color: rgba(125, 255, 176, 0.72);
+}
+
+.console-runtime-strip i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--console-mint);
+  box-shadow: 0 0 8px rgba(125, 255, 176, 0.85);
+  animation: console-runtime-blink 3.4s ease-in-out infinite;
+}
+
+.console-hero {
+  position: relative;
+  padding-top: 44px;
+}
+
+.console-hero h1 {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 86px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: #f4fff9;
+}
+
+.console-motif {
+  position: absolute;
+  top: 10px;
+  right: -36px;
+  width: min(340px, 34vw);
+  height: 200px;
+  color: var(--console-mint);
+  opacity: 0.24;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 72%);
+}
+
+.console-motif-links {
+  stroke-width: 0.7;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  animation: console-motif-flow 12s linear infinite;
+}
+
+.console-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(10, 25, 20, 0.55), rgba(3, 10, 8, 0.5)),
+    rgba(3, 10, 8, 0.55);
+  border-color: rgba(125, 255, 176, 0.16);
+  box-shadow: inset 0 1px 0 rgba(125, 255, 176, 0.04);
+}
+
+.console-panel::before,
+.console-panel::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.console-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(125, 255, 176, 0.55);
+  border-left: 1px solid rgba(125, 255, 176, 0.55);
+}
+
+.console-panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid rgba(125, 255, 176, 0.44);
+  border-bottom: 1px solid rgba(125, 255, 176, 0.44);
+}
+
+.console-panel-head h2 {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(234, 255, 246, 0.78);
+}
+
+.console-agent-card {
+  position: relative;
+  border-left: 2px solid rgba(120, 247, 255, 0.22);
+  background:
+    linear-gradient(90deg, rgba(120, 247, 255, 0.035), transparent 42%),
+    rgba(3, 10, 8, 0.42);
+}
+
+.console-agent-card::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--console-cyan);
+  box-shadow: 0 0 7px rgba(120, 247, 255, 0.7);
+}
+
+.console-agent-card:hover,
+.console-agent-card:focus-visible {
+  border-left-color: rgba(125, 255, 176, 0.8);
+  background: rgba(10, 30, 23, 0.58);
+}
+
+.console-form input,
+.console-form select,
+.console-form textarea {
+  border-color: rgba(125, 255, 176, 0.18);
+  background: rgba(2, 8, 6, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.console-form input:focus,
+.console-form select:focus,
+.console-form textarea:focus {
+  border-color: rgba(125, 255, 176, 0.65);
+  box-shadow: 0 0 0 1px rgba(125, 255, 176, 0.14), 0 0 18px rgba(125, 255, 176, 0.06);
+}
+
+.console-template {
+  position: relative;
+  border-color: rgba(125, 255, 176, 0.3);
+  background:
+    linear-gradient(90deg, rgba(125, 255, 176, 0.04), transparent 55%),
+    rgba(11, 32, 24, 0.5);
+}
+
+.console-template::after {
+  content: "PIPELINE / READ-ONLY";
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 6px;
+  letter-spacing: 0.1em;
+  color: rgba(120, 247, 255, 0.42);
+}
+
+.console-primary {
+  box-shadow: 0 0 20px rgba(125, 255, 176, 0.06);
+}
+
+.console-mode-badge {
+  background: rgba(255, 213, 138, 0.04);
+}
+
+.console-actions .console-primary,
+.console-actions .console-secondary,
+.console-actions .console-danger {
+  position: relative;
+}
+
+.console-kv > div {
+  border-bottom-color: rgba(125, 255, 176, 0.06);
+}
+
+.console-indicators > div {
+  position: relative;
+  border-color: rgba(125, 255, 176, 0.12);
+  background:
+    linear-gradient(180deg, rgba(125, 255, 176, 0.035), transparent),
+    rgba(2, 8, 6, 0.42);
+}
+
+.console-indicators > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid rgba(120, 247, 255, 0.45);
+  border-left: 1px solid rgba(120, 247, 255, 0.45);
+}
+
+.console-finding {
+  background:
+    linear-gradient(90deg, rgba(120, 247, 255, 0.03), transparent 60%),
+    rgba(2, 8, 6, 0.35);
+}
+
+.console-roadmap-grid {
+  border-color: rgba(125, 255, 176, 0.12);
+  background: rgba(125, 255, 176, 0.06);
+}
+
+.console-roadmap-grid > div {
+  background: rgba(3, 10, 8, 0.92);
+}
+
+@keyframes console-runtime-blink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes console-motif-flow {
+  to { stroke-dashoffset: -80; }
+}
+
+@media (max-width: 900px) {
+  .console-motif {
+    display: none;
+  }
+
+  .console-runtime-strip {
+    gap: 12px;
+    font-size: 6.4px;
+  }
+
+  .console-hero h1 {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+
+  .console-hero {
+    padding-top: 32px;
+  }
+}
